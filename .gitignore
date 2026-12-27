@@ -1,0 +1,25 @@
+# Secrets
+.env
+.env.*
+*.key
+*.pem
+
+# Generated media & work dirs
+videos/
+work/
+*.mp4
+*.mov
+*.wav
+*.m4a
+*.mp3
+*.log
+
+# Python caches
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+
+# OS files
+.DS_Store
+Thumbs.db
