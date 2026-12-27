@@ -22,7 +22,7 @@ Create vertical `9:16` reels for **Madina Scent Perfume** (Instagram Reels & Wha
   - [logo_gold.png](./resources/logo_gold.png) (generic Madina Scent bottle label)
   - [resources/diorama/](./resources/diorama/) (`ref_customer_opening.jpg`, `ref_shop_easel.jpg`, `ref_counter_tester.jpg`, `ref_duo_final.jpg`) — attach to `image-generator` so every new 3D reel preserves exact characters, warm oak/walnut shop, and brass `MADINA SCENT` plaque.
 - **Scripts:**
-  - [tts_transcribe.py](./scripts/tts_transcribe.py): Gemini TTS (`Puck`, auto-fallback on `429`) + `gemini-transcribe-1` exact word timestamps.
+  - [tts_transcribe.py](./scripts/tts_transcribe.py): Auto-fallback TTS (`Google Gemini -> Fish Audio -> ElevenLabs`) + `gemini-transcribe-1` exact word timestamps.
   - [audio_sfx.py](./scripts/audio_sfx.py): Warm Rhodes acoustic bed + subtle synthesized SFX (`pop`, `whoosh`, `spray`, `chime`) + VO compressor, limiter, `afade`.
   - [char_rig.py](./scripts/char_rig.py): Cross-platform font finder (Windows/Linux/macOS) + FK articulated stick-figure rig + real audio-RMS lip-sync + `draw_dashed_ring` + `draw_battery_bar`.
   - [themes_fx.py](./scripts/themes_fx.py): 5 distinct animated backdrop worlds (`v7`, `v8`, `v9`, `v10`, `v11`).
@@ -39,7 +39,7 @@ Create vertical `9:16` reels for **Madina Scent Perfume** (Instagram Reels & Wha
 1. `ffmpeg` and `ffprobe` on `PATH`.
 2. Python 3 packages: `pip install numpy pillow opencv-python-headless`.
 3. Linux font package (on Remote Agents): `fonts-dejavu-core` or `fonts-liberation`.
-4. `GEMINI_API_KEY` set in environment (**Settings > Environment** on Antigravity iOS/Remote Agents). Never commit or print the key.
+4. `GEMINI_API_KEY` (default TTS + word timestamps), plus optional fallback keys `FISH_AUDIO_API_KEY` (fallback 2, default `s3-pro-free` then `s2.1-pro-free`) and `ELEVENLABS_API_KEY` (fallback 3, default `eleven_multilingual_v2`, voice `Roger`) set in environment (**Settings > Environment** on Antigravity iOS/Remote Agents). Never commit or print any key.
 
 ## Related Skills to Combine When Available
 
@@ -157,7 +157,7 @@ Best for: relatable educational tips (e.g., cara semprot benar, nose blind & pir
 ## Using from Antigravity iOS (Remote Agents)
 
 1. Commit and push `.agents/skills/madina-scent-video/` to the GitHub repo connected to Remote Agents (exclude `videos/` and `.env`).
-2. Configure `GEMINI_API_KEY` in **Settings > Environment** (never inside git).
+2. Configure `GEMINI_API_KEY` (and optional `FISH_AUDIO_API_KEY`, `ELEVENLABS_API_KEY` for fallback) in **Settings > Environment** (never inside git).
 3. Copy-paste either prompt in the **Antigravity iOS** composer:
    - **Mode A (2D Perfume Review):**
      `/madina-scent-video Mode A: review <Nama Parfum>, ambil notes dan rating dari Fragrantica, pakai foto botol asli, tema warna sesuai botol, Full HD 1080x1920 lip-sync, penutup TIM MANIS vs TIM SEGAR.`

@@ -12,7 +12,7 @@ Skill Antigravity untuk membuat video vertikal `9:16` (Instagram Reels & WhatsAp
 ## Setup (Antigravity iOS / Remote Agents)
 
 1. Hubungkan repo ini ke Remote Agent.
-2. Tambahkan `GEMINI_API_KEY` di **Settings > Environment** (jangan simpan di repo).
+2. Tambahkan `GEMINI_API_KEY` (default TTS + timestamp kata) di **Settings > Environment**, plus opsional `FISH_AUDIO_API_KEY` (fallback 2) dan `ELEVENLABS_API_KEY` (fallback 3). Jangan simpan key di repo.
 3. Pastikan environment memiliki `ffmpeg`, `ffprobe`, font Linux (`fonts-dejavu-core` atau `fonts-liberation`), dan paket Python:
    ```bash
    pip install -r requirements.txt
