@@ -17,7 +17,10 @@ Create vertical `9:16` reels for **Madina Scent Perfume** (Instagram Reels & Wha
 
 ## Bundled Toolkit
 
-- **Logos:** [logo_white.png](./resources/logo_white.png) (top black-and-white pill badge), [logo_gold.png](./resources/logo_gold.png) (generic Madina Scent bottle label).
+- **Logos & 3D Diorama Visual Anchors:**
+  - [logo_white.png](./resources/logo_white.png) (top black-and-white pill badge)
+  - [logo_gold.png](./resources/logo_gold.png) (generic Madina Scent bottle label)
+  - [resources/diorama/](./resources/diorama/) (`ref_customer_opening.jpg`, `ref_shop_easel.jpg`, `ref_counter_tester.jpg`, `ref_duo_final.jpg`) — attach to `image-generator` so every new 3D reel preserves exact characters, warm oak/walnut shop, and brass `MADINA SCENT` plaque.
 - **Scripts:**
   - [tts_transcribe.py](./scripts/tts_transcribe.py): Gemini TTS (`Puck`, auto-fallback on `429`) + `gemini-transcribe-1` exact word timestamps.
   - [audio_sfx.py](./scripts/audio_sfx.py): Warm Rhodes acoustic bed + subtle synthesized SFX (`pop`, `whoosh`, `spray`, `chime`) + VO compressor, limiter, `afade`.
@@ -25,8 +28,11 @@ Create vertical `9:16` reels for **Madina Scent Perfume** (Instagram Reels & Wha
   - [themes_fx.py](./scripts/themes_fx.py): 5 distinct animated backdrop worlds (`v7`, `v8`, `v9`, `v10`, `v11`).
   - [cutout_bottle.py](./scripts/cutout_bottle.py): Clean bottle background removal (edge flood-fill + keep largest component + erode/feather) + 3-background visual proof.
   - [easel_warp.py](./scripts/easel_warp.py): Perspective-warp a `600x720` infographic card onto a 3D diorama shopkeeper easel photo.
+  - [render_diorama.py](./scripts/render_diorama.py): Ready-to-run **Mode B** compositor (Ken Burns, golden particles, `0.65s` slide+dissolve+warm glow, B&W centered pill badge switching to CTA, exact word-synced karaoke `#FFD440` with NO yellow underline, fade-in/out).
   - [qa_verify.py](./scripts/qa_verify.py): `ffprobe` specs + 8-tile contact sheet + 5-frame lip-sync mouth strip.
-- **Reference:** [troubleshooting.md](./references/troubleshooting.md) (every verified fix from V1–V11).
+- **References:**
+  - [diorama_prompts.md](./references/diorama_prompts.md) (exact master prompt, unique opening ideas, Shot 2/3/4 workflow for 3D diorama reels).
+  - [troubleshooting.md](./references/troubleshooting.md) (every verified fix from V1–V11).
 
 ## Prerequisites
 
@@ -116,7 +122,35 @@ Best for: relatable educational tips (e.g., cara semprot benar, nose blind & pir
 - Generate stills with the built-in `image-generator` subagent (Nano Banana). Visually inspect every still for text typos before rendering.
 - For infographic easel shots, render a crisp `600x720` card in Pillow and warp it cleanly onto the shopkeeper's easel using [easel_warp.py](./scripts/easel_warp.py).
 - **Motion & transitions:** gentle Ken Burns (`1.00..1.045`), subtle floating golden particles, `0.65s` slide + dissolve + warm glow between shots, `0.35s` fade-in, `0.90s` fade-out to warm dark `(8,6,5)`, audio `afade`.
-- **QA:** Run `qa_verify.py` (contact sheet only; ignore lip-sync strip for 3D stills).
+### Step-by-Step Commands (Mode B)
+1. **Read** [diorama_prompts.md](./references/diorama_prompts.md) and attach the bundled stills in [resources/diorama/](./resources/diorama/) when calling `image-generator` for a **unique Shot 1 opening** (never reuse an earlier video's opening!).
+2. **Generate VO + exact word timestamps** with [tts_transcribe.py](./scripts/tts_transcribe.py) (`--voice Puck`).
+3. **Build Shot 2 easel card:** draw a crisp `600x720` infographic card and warp onto `resources/diorama/ref_shop_easel.jpg` via [easel_warp.py](./scripts/easel_warp.py).
+4. **Mix calm audio:** call `audio_sfx.mix_audio(vo_wav, out_m4a, [], tempo=1.18)` (omit SFX if you want the serene boutique feel).
+5. **Render the MP4** using [render_diorama.py](./scripts/render_diorama.py) with a JSON config:
+   ```json
+   {
+     "audio": "work/final_audio.m4a",
+     "words_json": "work/words.json",
+     "logo_white": ".agents/skills/madina-scent-video/resources/logo_white.png",
+     "out_mp4": "videos/madina-scent-topik.mp4",
+     "tempo": 1.18,
+     "top_badge": "MADINA SCENT PERFUME",
+     "cta_badge": "TULIS JAWABANMU DI BAWAH",
+     "cta_time": 26.5,
+     "seed": 2026,
+     "shots": [
+       ["work/shot1_unique.jpg", 0.0, 6.2, [1.00, 1.045, 0.50, 0.50, 0.50, 0.49]],
+       ["work/shot2_easel.jpg", 6.2, 16.0, [1.00, 1.045, 0.50, 0.50, 0.49, 0.49]],
+       [".agents/skills/madina-scent-video/resources/diorama/ref_counter_tester.jpg", 16.0, 22.0, [1.00, 1.045, 0.50, 0.50, 0.49, 0.49]],
+       [".agents/skills/madina-scent-video/resources/diorama/ref_duo_final.jpg", 22.0, 31.5, [1.04, 1.00, 0.50, 0.49, 0.50, 0.50]]
+     ]
+   }
+   ```
+   ```bash
+   python .agents/skills/madina-scent-video/scripts/render_diorama.py --config work/diorama.json
+   ```
+6. **QA:** Run `qa_verify.py` (contact sheet only; ignore lip-sync strip for 3D stills).
 
 ---
 

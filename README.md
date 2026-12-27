@@ -4,10 +4,10 @@ Skill Antigravity untuk membuat video vertikal `9:16` (Instagram Reels & WhatsAp
 
 ## Struktur Repo
 
-- `.agents/skills/madina-scent-video/SKILL.md` — panduan lengkap Mode A (2D Full HD `1080x1920` motion graphics + lip-sync) dan Mode B (3D diorama edukasi).
-- `.agents/skills/madina-scent-video/scripts/` — helper Python lintas OS (`tts_transcribe.py`, `audio_sfx.py`, `char_rig.py`, `themes_fx.py`, `cutout_bottle.py`, `easel_warp.py`, `qa_verify.py`).
-- `.agents/skills/madina-scent-video/resources/` — aset logo resmi (`logo_white.png`, `logo_gold.png`).
-- `.agents/skills/madina-scent-video/references/troubleshooting.md` — daftar masalah umum dan solusinya.
+- `.agents/skills/madina-scent-video/SKILL.md` — panduan lengkap Mode A (2D Full HD `1080x1920` motion graphics + lip-sync) dan Mode B (3D matte-vinyl diorama edukasi).
+- `.agents/skills/madina-scent-video/scripts/` — helper Python lintas OS (`tts_transcribe.py`, `audio_sfx.py`, `char_rig.py`, `themes_fx.py`, `cutout_bottle.py`, `easel_warp.py`, `render_diorama.py`, `qa_verify.py`).
+- `.agents/skills/madina-scent-video/resources/` — aset logo resmi (`logo_white.png`, `logo_gold.png`) dan 4 gambar referensi 3D diorama (`diorama/*.jpg`) agar karakter & interior toko selalu konsisten.
+- `.agents/skills/madina-scent-video/references/` — `diorama_prompts.md` (prompt library 3D diorama + ide opening unik) dan `troubleshooting.md` (daftar masalah umum & solusinya).
 
 ## Setup (Antigravity iOS / Remote Agents)
 
